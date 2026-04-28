@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>KLM Model Demo</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        button {
+            padding: 15px 25px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        #status {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+
+        #processBtn {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>KLM Model Button Demo</h2>
+    <button id="startBtn">Start Task</button>
+
+    <button id="processBtn">Process</button>
+
+    <div id="status">Click the button to start</div>
+
+    <script>
+        const startBtn = document.getElementById("startBtn");
+        const processBtn = document.getElementById("processBtn");
+        const status = document.getElementById("status");
+
+        let startTime;
+
+        // KLM values (seconds)
+        const K = 0.2; //keystrokes
+        const P = 1.1; //pointing
+        const M = 1.35; //mental preparation
+
+        const predictedTime = K + P + M;
+
+        startBtn.onclick = () => {
+            startTime = new Date().getTime();
+            status.innerHTML = "Task started... now click Process";
+            processBtn.style.display = "inline-block";
+        };
+
+        processBtn.addEventListener("click", () => {
+            let endTime = new Date().getTime();
+            let actualTime = (endTime - startTime) / 1000;
+
+            processBtn.style.backgroundColor = "yellow";
+
+            status.innerHTML = `
+            Predicted Time (KLM): ${predictedTime.toFixed(2)} sec <br>
+            Your Time: ${actualTime.toFixed(2)} sec <br>
+            Difference: ${(actualTime - predictedTime).toFixed(2)} sec
+        `;
+        });
+    </script>
+
+</body>
+
+</html>

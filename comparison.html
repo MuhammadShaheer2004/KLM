@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>KLM Comparison Project</title>
+
+<style>
+    body {
+        font-family: Arial;
+        text-align: center;
+        margin-top: 50px;
+    }
+
+    button {
+        padding: 12px 20px;
+        margin: 10px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    #menu {
+        display: none;
+        border: 1px solid black;
+        width: 150px;
+        margin: auto;
+        padding: 10px;
+    }
+
+    #status {
+        margin-top: 20px;
+        font-size: 18px;
+    }
+</style>
+</head>
+
+<body>
+
+<h2>KLM Method Comparison</h2>
+
+<p><b>Method 1:</b> Press key "L"</p>
+<p><b>Method 2:</b> Click menu → CLOSE</p>
+<p>Note: After Clicking Start Task, You can use either method to complete the task.</p>
+
+<button id="startBtn">Start Task</button>
+<button onclick="openMenu()">Open Menu</button>
+
+<div id="menu">
+    <button id="closeBtn">CLOSE</button>
+</div>
+
+<div id="status"></div>
+
+<script>
+let startTime;
+
+// KLM values
+const K = 0.12; //good typist (90 wpm) 0.12
+const P = 1.1; //Point with mouse
+const H = 0.4; //Home hands to and from keyboard
+const M = 1.35; //Mentally prepare
+const B = 0.1; //Mouse button press
+
+// Predicted times
+const keyboardTime = H + M + K; // keyboard
+const mouseTime = P + B + M + P + B; // mouse
+
+const status = document.getElementById("status");
+const menu = document.getElementById("menu");
+
+document.getElementById("startBtn").onclick = () => {
+    startTime = new Date().getTime();
+    status.innerHTML = "Task started... use keyboard or mouse";
+};
+
+function openMenu() {
+    menu.style.display = "block";
+}
+
+// Keyboard method
+document.addEventListener("keydown", (e) => {
+    if (e.key.toLowerCase() === "l") {
+        let endTime = new Date().getTime();
+        let actual = (endTime - startTime) / 1000;
+
+        status.innerHTML = `
+        <b>Keyboard Method (L key)</b><br>
+        Predicted: ${keyboardTime.toFixed(2)} sec<br>
+        Actual: ${actual.toFixed(2)} sec<br>
+        Difference: ${(actual - keyboardTime).toFixed(2)} sec
+        `;
+    }
+});
+
+// Mouse method
+document.getElementById("closeBtn").onclick = () => {
+    let endTime = new Date().getTime();
+    let actual = (endTime - startTime) /1000;
+
+    status.innerHTML = `
+    <b>Mouse Method (CLOSE)</b><br>
+    Predicted: ${mouseTime.toFixed(2)} sec<br>
+    Actual: ${actual.toFixed(2)} sec<br>
+    Difference: ${(actual - mouseTime).toFixed(2)} sec
+    `;
+};
+</script>
+
+</body>
+</html>
